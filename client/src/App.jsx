@@ -9,6 +9,8 @@ import { ThemeProvider } from './context/ThemeContext.jsx';
 import DigitalLibraryPage from './pages/DigitalLibraryPage.jsx';
 import DigitalReaderPage from './pages/DigitalReaderPage.jsx';
 import MyReadingPage from './pages/MyReadingPage.jsx';
+import DigitalBookDetailPage from './pages/DigitalBookDetailPage.jsx';
+import BookRequestPage from './pages/BookRequestPage.jsx';
 
 export default function App() {
   return (
@@ -18,6 +20,8 @@ export default function App() {
         <main>
           <Routes>
             <Route path="/" element={<DigitalLibraryPage />} />
+            <Route path="/digital/:slug" element={<DigitalBookDetailPage />} />
+            <Route path="/request-book" element={<ProtectedRoute><BookRequestPage /></ProtectedRoute>} />
             <Route path="/digital-library" element={<Navigate to="/" replace />} />
             <Route path="/read/:slug" element={<ProtectedRoute><DigitalReaderPage /></ProtectedRoute>} />
             <Route path="/my-reading" element={<ProtectedRoute><MyReadingPage /></ProtectedRoute>} />

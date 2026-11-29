@@ -32,6 +32,8 @@ model User {
   name           String?
   role           Role            @default(PATRON)
   reviews        Review[]
+  digitalReviews DigitalReview[]
+  bookRequests   BookRequest[]
   borrowRequests BorrowRequest[]
   bookings       Booking[]
   readingProgress ReadingProgress[]
@@ -74,6 +76,42 @@ model Review {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model DigitalReview {
+  id        String   @id @default(uuid())
+  bookSlug  String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([bookSlug, userId])
+  @@index([bookSlug, createdAt])
+}
+
+enum BookRequestStatus {
+  PENDING
+  CONSIDERING
+  ADDED
+  DECLINED
+}
+
+model BookRequest {
+  id          String            @id @default(uuid())
+  title       String
+  author      String?
+  note        String?           @db.Text
+  status      BookRequestStatus @default(PENDING)
+  userId      String
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
 }
 
 model BorrowRequest {

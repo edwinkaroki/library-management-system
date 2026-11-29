@@ -1,11 +1,20 @@
 import {
+  Body,
   Controller,
   Get,
   NotFoundException,
+  Post,
+  Query,
+  Req,
   Param,
   Res,
   ServiceUnavailableException,
+  UseGuards,
 } from '@nestjs/common';
+import type { Request } from 'express';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { CreateDigitalReviewDto } from './dto/create-digital-review.dto.js';
+import { DigitalReviewsService } from './digital-reviews.service.js';
 import type { Response } from 'express';
 
 function gutenbergSources(bookId: number): string[] {
@@ -80,6 +89,28 @@ const editions: Record<string, { title: string; sources: string[] }> = {
 
 @Controller('digital-library')
 export class DigitalLibraryController {
+  constructor(private readonly reviews: DigitalReviewsService) {}
+
+  @Get('reviews')
+  reviewSummaries(@Query('slugs') slugs = '') {
+    return this.reviews.summaries(slugs.split(',').filter(Boolean));
+  }
+
+  @Get(':slug/reviews')
+  getReviews(@Param('slug') slug: string) {
+    return this.reviews.forBook(slug);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post(':slug/reviews')
+  saveReview(
+    @Param('slug') slug: string,
+    @Req() request: Request & { user: { id: string } },
+    @Body() dto: CreateDigitalReviewDto,
+  ) {
+    return this.reviews.save(slug, request.user.id, dto);
+  }
+
   @Get(':slug/content')
   async read(@Param('slug') slug: string, @Res() response: Response) {
     const edition = editions[slug];

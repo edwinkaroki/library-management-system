@@ -46,6 +46,7 @@ export default function Navbar() {
       <nav className="site-nav" aria-label="Main navigation">
         <NavLink to="/" end>Catalog</NavLink>
         <NavLink to="/my-reading">My reading</NavLink>
+        {auth.signedIn ? <NavLink to="/request-book">Request a book</NavLink> : <Link to="/login" state={{ from: { pathname: '/request-book' } }}>Request a book</Link>}
         <Link className="reading-count" to="/reading-list">
           Reading list <span>{count}</span>
         </Link>
@@ -62,7 +63,7 @@ export default function Navbar() {
           title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           <span className="theme-toggle-icon" aria-hidden="true">
-            {isDark ? '☀️' : '🌙'}
+            {isDark ? '🔆' : '☾'}
           </span>
           <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
         </button>
