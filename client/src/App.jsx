@@ -11,11 +11,13 @@ import DigitalReaderPage from './pages/DigitalReaderPage.jsx';
 import MyReadingPage from './pages/MyReadingPage.jsx';
 import DigitalBookDetailPage from './pages/DigitalBookDetailPage.jsx';
 import BookRequestPage from './pages/BookRequestPage.jsx';
+import DarkModeSnowfall from './components/DarkModeSnowfall.jsx';
 
 export default function App() {
   return (
     <ThemeProvider>
       <ReadingListProvider>
+        <DarkModeSnowfall />
         <Navbar />
         <main>
           <Routes>
