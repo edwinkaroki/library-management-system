@@ -9,10 +9,7 @@ function readAuthState() {
   try { user = JSON.parse(localStorage.getItem('stacks-user') || 'null'); } catch { /* Ignore stale local profile data. */ }
   const name = typeof user?.name === 'string' ? user.name.trim().split(/\s+/)[0] : '';
   const emailName = typeof user?.email === 'string' ? user.email.split('@')[0].split(/[._-]/)[0] : '';
-  const firstName = name || emailName || 'reader';
-  const month = new Date().getMonth();
-  const greeting = month >= 10 ? `Happy holidays, ${firstName}! What’s good? ☃` : `Good to see you, ${firstName}! What’s good? 📚`;
-  return { signedIn, firstName, greeting };
+  return { signedIn, firstName: name || emailName || 'reader' };
 }
 
 export default function Navbar() {
@@ -45,7 +42,7 @@ export default function Navbar() {
         <span className="brand-mark">S</span>
         <span>stacks<span className="brand-period">.</span></span>
       </Link>
-      <span className={`header-note ${auth.signedIn ? 'is-greeting' : ''}`}>{auth.signedIn ? auth.greeting : 'A library for curious minds'}</span>
+      <span className={`header-note ${auth.signedIn ? 'is-greeting' : ''}`}>{auth.signedIn ? `Hey, ${auth.firstName}! 👋` : 'A library for curious minds'}</span>
       <nav className="site-nav" aria-label="Main navigation">
         <NavLink to="/" end>Catalog</NavLink>
         <NavLink to="/my-reading">My reading</NavLink>
@@ -66,7 +63,7 @@ export default function Navbar() {
           title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           <span className="theme-toggle-icon" aria-hidden="true">
-            {isDark ? '🔆' : '☾'}
+            {isDark ? '✦' : '☾'}
           </span>
           <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
         </button>
